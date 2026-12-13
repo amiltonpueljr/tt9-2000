@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: own application ID and APK name; only copies the pt-BR and English dictionaries into the APK. See TT9-2000.md.
 plugins {
 	id 'com.android.application'
 }
@@ -48,7 +49,7 @@ tasks.register('buildDictionaryDownloads') {
 
 tasks.register('copyDownloadsToAssets', Copy) {
 	from DICTIONARIES_DOWNLOAD_DIR
-	include '**/*.zip'
+	include 'en-*.zip', 'pt-BR-*.zip'
 	exclude '**/*ngrams.zip'
 	into DICTIONARIES_OUTPUT_DIR
 	dependsOn buildDictionaryDownloads
@@ -71,7 +72,7 @@ tasks.register('generateNgramsMeta') {
 
 tasks.register('copyNgramsToAssets', Copy) {
 	from NGRAMS_INPUT_DIR
-	include '**/*ngrams.zip'
+	include 'en-ngrams.zip', 'pt-BR-ngrams.zip'
 	into NGRAMS_OUTPUT_DIR
 	dependsOn generateNgramsMeta
 	mustRunAfter generateNgramsMeta
@@ -158,7 +159,7 @@ android {
 	compileSdk = 37
 
 	defaultConfig {
-		applicationId = PACKAGE_NAME
+		applicationId = APPLICATION_ID
 		buildFeatures.buildConfig = true
 		minSdk = 24
 		targetSdk = 37
@@ -246,7 +247,7 @@ android {
 				def debugSuffix = variant.name.containsIgnoreCase('debug') ? '-debug' : ''
 
 				output.outputFileName.set(
-					"${APP_NAME}-v${getVerName()}${fullSuffix}${debugSuffix}.apk"
+					"tt9-2000-v${getVerName()}${fullSuffix}${debugSuffix}.apk"
 				)
 			}
 		}

@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: pt-BR is the default language. See TT9-2000.md.
 package io.github.sspanak.tt9.languages;
 
 import android.content.Context;
@@ -11,7 +12,6 @@ import java.util.HashMap;
 import java.util.Locale;
 
 import io.github.sspanak.tt9.util.Logger;
-import io.github.sspanak.tt9.util.sys.SystemSettings;
 
 public class LanguageCollection {
 	private static LanguageCollection self;
@@ -59,7 +59,8 @@ public class LanguageCollection {
 	}
 
 	@NonNull public static Language getDefault() {
-		Language language = getByLocale(SystemSettings.getLocale());
+		// Xperia build: Brazilian Portuguese first, then English
+		Language language = getByLocale("pt_BR");
 		language = language == null ? getByLocale("en") : language;
 		return language == null ? new NullLanguage() : language;
 	}

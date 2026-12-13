@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: classic 12-key key sizes and keys. See TT9-2000.md.
 package io.github.sspanak.tt9.ui.main;
 
 import android.content.res.Resources;
@@ -41,22 +42,15 @@ class MainLayoutNumpad extends MainLayoutClassic {
 
 	@Override
 	protected int[] calculateKeyHeight() {
+		// TT9 2000 layout: 4 rows of equal height, fixed side keys
 		final int defaultHeight = super.calculateKeyHeight()[0];
-
-		// in case some of the Fn keys are hidden, we need to stretch the rest
-		final int lfnCount = tt9.getSettings().getLfnKeyOrder().length();
-		final int lfnHeight = lfnCount > 0 ? defaultHeight * 4 / lfnCount : defaultHeight;
-
-		final int rfnCount = tt9.getSettings().getRfnKeyOrder().length();
-		final int rfnHeight = rfnCount > 0 ? defaultHeight * 4 / rfnCount : defaultHeight;
-
-		return new int[] {defaultHeight, lfnHeight, rfnHeight};
+		return new int[] {defaultHeight, defaultHeight, defaultHeight};
 	}
 
 
 	@Override
 	protected int getTextKeyHeight(int keyHeight) {
-		return tt9.getSettings().isNumpadShapeV() ? Math.round(keyHeight * SettingsStore.SOFT_KEY_V_SHAPE_RATIO_INNER) : keyHeight;
+		return keyHeight;
 	}
 
 
@@ -124,7 +118,7 @@ class MainLayoutNumpad extends MainLayoutClassic {
 
 	@Override
 	protected int getKeyColumnHeight(int keyHeight) {
-		return keyHeight * 3 + getLastSideKeyHeight(keyHeight);
+		return keyHeight * 4;
 	}
 
 
@@ -139,6 +133,11 @@ class MainLayoutNumpad extends MainLayoutClassic {
 
 		// status bar
 		keys.addAll(getKeysFromContainer(view.findViewById(R.id.status_bar_container)));
+
+		// Side punctuation keys
+		addKey(R.id.soft_key_side_period);
+		addKey(R.id.soft_key_side_question);
+		addKey(R.id.soft_key_side_exclamation);
 
 		// left Fn
 		addKey(R.id.soft_key_settings);
@@ -248,8 +247,7 @@ class MainLayoutNumpad extends MainLayoutClassic {
 
 	@Override
 	protected void beforeRender() {
-		reorderFnKeys();
-		setKeyColumnWidth(tt9.getSettings().getNumpadFnKeyScale(null));
+		// TT9 2000 layout: key positions and column widths are fixed in main_numpad.xml
 	}
 
 

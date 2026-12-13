@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: composing text is off by default. See TT9-2000.md. -->
 <PreferenceScreen
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	android:orderingFromXml="true">
@@ -72,7 +73,7 @@
 			android:summary="@string/pref_hack_send_with_enter_in_chat_apps_summary"/>
 
 		<SwitchPreferenceCompat
-			android:defaultValue="true"
+			android:defaultValue="false"
 			android:key="pref_allow_composing_text"
 			android:summary="@string/pref_allow_composing_text_summary"
 			android:title="@string/pref_allow_composing_text" />

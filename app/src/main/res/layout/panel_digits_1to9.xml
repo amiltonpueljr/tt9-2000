@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Based on panel_numpad_digits.xml from TT9. Added in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026. See TT9-2000.md. -->
+<merge
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools">
+	<!-- 1-4-7 -->
+	<LinearLayout style="@style/TTheme.Numpad.Column" android:id="@+id/numpad_column_1">
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyNumber1
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_1"
+				tools:ignore="Instantiatable" />
+			<include layout="@layout/key_overlay_icons" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+			<include layout="@layout/key_overlay_side_chars" />
+		</RelativeLayout>
+
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyNumber2to9
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_4"
+				tools:ignore="Instantiatable" />
+			<include layout="@layout/key_overlay_icons" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+			<include layout="@layout/key_overlay_side_chars" />
+		</RelativeLayout>
+
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyNumber2to9
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_7" />
+			<include layout="@layout/key_overlay_icons" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+			<include layout="@layout/key_overlay_side_chars" />
+		</RelativeLayout>
+
+	</LinearLayout>
+
+	<!-- 2-5-8 -->
+	<LinearLayout style="@style/TTheme.Numpad.Column" android:id="@+id/numpad_column_2">
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyNumber2to9
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_2" />
+			<include layout="@layout/key_overlay_icons" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+			<include layout="@layout/key_overlay_side_chars" />
+		</RelativeLayout>
+
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyNumber2to9
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_5" />
+			<include layout="@layout/key_overlay_icons" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+			<include layout="@layout/key_overlay_side_chars" />
+		</RelativeLayout>
+
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyNumber2to9
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_8" />
+			<include layout="@layout/key_overlay_icons" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+			<include layout="@layout/key_overlay_side_chars" />
+		</RelativeLayout>
+
+
+	</LinearLayout>
+
+
+	<!-- 3-6-9 -->
+	<LinearLayout style="@style/TTheme.Numpad.Column" android:id="@+id/numpad_column_3">
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyNumber2to9
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_3" />
+			<include layout="@layout/key_overlay_icons" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+			<include layout="@layout/key_overlay_side_chars" />
+		</RelativeLayout>
+
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyNumber2to9
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_6" />
+			<include layout="@layout/key_overlay_icons" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+			<include layout="@layout/key_overlay_side_chars" />
+		</RelativeLayout>
+
+		<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper">
+			<io.github.sspanak.tt9.ui.main.keys.SoftKeyNumber2to9
+				style="@style/TTheme.Numpad.Key.Number"
+				android:id="@+id/soft_key_9" />
+			<include layout="@layout/key_overlay_icons" />
+			<include layout="@layout/key_overlay_number_hold_text" />
+			<include layout="@layout/key_overlay_side_chars" />
+		</RelativeLayout>
+
+	</LinearLayout>
+</merge>

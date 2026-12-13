@@ -1,5 +1,8 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: added APPLICATION_ID and INCLUDED_LANGUAGES / isLanguageIncluded. See TT9-2000.md.
 ext.APP_NAME = 'tt9'
 ext.PACKAGE_NAME = "io.github.sspanak.${APP_NAME}"
+// TT9 2000: own application ID, so it does not replace (or pretend to be) the official TT9
+ext.APPLICATION_ID = "io.github.amiltonpueljr.tt92000"
 
 ext.LANGUAGES_DIR_NAME = 'languages'
 ext.DEFINITIONS_DIR_NAME = 'definitions'
@@ -41,3 +44,8 @@ ext.CSV_DELIMITER = '	' // TAB
 ext.DICTIONARY_OUTPUT_EXTENSION = 'zip'
 ext.MAX_WORD_FREQUENCY = 9999
 ext.MAX_ERRORS = 50
+
+// TT9 2000: only these language definitions (file names without .yml) go into the app.
+// The other definition files stay in the repository; add their names here to include them.
+ext.INCLUDED_LANGUAGES = ['BrazilianPortuguese', 'English']
+ext.isLanguageIncluded = { File definition -> INCLUDED_LANGUAGES.contains(definition.name.replaceFirst(/\.yml$/, '')) }

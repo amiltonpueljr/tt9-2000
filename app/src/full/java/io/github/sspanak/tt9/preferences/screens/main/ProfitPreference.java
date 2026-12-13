@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: the donation text names the original TT9. See TT9-2000.md.
 package io.github.sspanak.tt9.preferences.screens.main;
 
 import android.content.Context;
@@ -43,7 +44,8 @@ public class ProfitPreference extends Preference {
 
 	protected void init(@NonNull Context context) {
 		setTitle(context.getString(R.string.donate_title));
-		String appName = context.getString(R.string.app_name_short);
+		// TT9 2000: the donation goes to the original TT9 author, so name the original app here
+		String appName = "TT9";
 		setSummary(
 			context.getString(R.string.donate_summary, appName) + " " + context.getString(R.string.donate_hold_to_open)
 		);

@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: no small digit in the corner. See TT9-2000.md.
 package io.github.sspanak.tt9.ui.main.keys;
 
 import android.content.Context;
@@ -62,11 +63,8 @@ public class SoftKeyNumber2to9 extends SoftKeyNumberSwipeable {
 			return super.getHoldText();
 		}
 
-		if (!isHoldEnabled() || getHoldCommand() != null) {
-			return null;
-		}
-
-		return getLocalizedNumber(getNumber());
+		// TT9 2000: no small digit in the corner
+		return null;
 	}
 
 

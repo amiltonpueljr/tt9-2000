@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: less rounded keys. See TT9-2000.md. -->
 <resources>
 	<!-- color attribute map -->
 	<style name="TTheme" parent="Theme.MaterialComponents.DayNight">
@@ -485,7 +486,9 @@
 	<!--*******************************************
 		Numpad Keys
 	*******************************************-->
-	<style name="TTheme.Numpad.Key.VersionStyle" parent="TTheme.Keyboard.Key.VersionStyle" />
+	<style name="TTheme.Numpad.Key.VersionStyle" parent="TTheme.Keyboard.Key.VersionStyle">
+		<item name="cornerRadius">4dp</item> <!-- TT9 2000: less rounded keys -->
+	</style>
 	<!-- Suggestion arrow keys -->
 	<style name="TTheme.Numpad.Key.Arrow" parent="TTheme.Numpad.Key.VersionStyle">
 		<item name="android:layout_height">match_parent</item>

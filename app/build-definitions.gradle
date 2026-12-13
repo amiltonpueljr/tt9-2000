@@ -1,10 +1,11 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: only builds the bundled languages (pt-BR and English). See TT9-2000.md.
 ext.mergeDefinitions = { String definitionsInputDir, String definitionsOutputPath ->
 	def merged = new File(definitionsOutputPath)
 	merged.delete()
 
 	boolean isFirst = true
 	fileTree(dir: definitionsInputDir).getFiles().sort().each { file ->
-		if (!file.isFile() || !file.name.endsWith(".yml")) {
+		if (!file.isFile() || !file.name.endsWith(".yml") || !isLanguageIncluded(file)) {
 			return
 		}
 

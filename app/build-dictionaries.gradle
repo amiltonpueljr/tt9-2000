@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: only builds the bundled languages (pt-BR and English). See TT9-2000.md.
 import java.nio.charset.StandardCharsets
 import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
@@ -8,7 +9,7 @@ ext.convertDictionaries = { definitionsInputDir, dictionariesInputDir, dictionar
 	int errorCount = 0
 
 	def errorStream = fileTree(dir: definitionsInputDir).getFiles().parallelStream().map { definition ->
-		if (!definition.name.endsWith("yml")) {
+		if (!definition.name.endsWith("yml") || !isLanguageIncluded(definition)) {
 			return ""
 		}
 

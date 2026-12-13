@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: target package is the TT9 2000 application ID. See TT9-2000.md. -->
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	app:orderingFromXml="true">
@@ -11,7 +12,7 @@
 		app:title="Test Input">
 		<intent
 			android:action="android.intent.action.VIEW"
-			android:targetPackage="io.github.sspanak.tt9"
+			android:targetPackage="io.github.amiltonpueljr.tt92000"
 			android:targetClass="io.github.sspanak.tt9.preferences.screens.debug.TestInputActivity" />
 	</Preference>
 
@@ -45,7 +46,7 @@
 			app:title="Recent Log Messages...">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:targetPackage="io.github.sspanak.tt9"
+				android:targetPackage="io.github.amiltonpueljr.tt92000"
 				android:targetClass="io.github.sspanak.tt9.preferences.LogsActivity" />
 		</Preference>
 	</PreferenceCategory>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026. See TT9-2000.md. -->
+<resources>
+	<string name="enter_action_go">Ir</string>
+	<string name="enter_action_next">Próximo</string>
+	<string name="enter_action_previous">Anterior</string>
+	<string name="enter_action_search">Buscar</string>
+	<string name="enter_action_send">Enviar</string>
+	<string name="enter_action_done">OK</string>
+</resources>

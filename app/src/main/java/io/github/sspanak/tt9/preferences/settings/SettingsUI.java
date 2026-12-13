@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: the numpad layout is the default on touch screens. See TT9-2000.md.
 package io.github.sspanak.tt9.preferences.settings;
 
 import android.content.Context;
@@ -52,7 +53,8 @@ public class SettingsUI extends SettingsTyping {
 
 		DEFAULT_LARGE_LAYOUT = LAYOUT_NUMPAD;
 
-		if (DeviceInfo.noKeyboard(context)) {
+		// TT9 2000: always the on-screen numpad on touchscreen devices
+		if (DeviceInfo.noKeyboard(context) || !DeviceInfo.noTouchScreen(context)) {
 			DEFAULT_LAYOUT = DEFAULT_LARGE_LAYOUT;
 		} else if (DeviceInfo.noBackspaceKey() && !DeviceInfo.noTouchScreen(context)) {
 			DEFAULT_LAYOUT = LAYOUT_SMALL;

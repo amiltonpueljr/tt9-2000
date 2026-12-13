@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026. See TT9-2000.md. -->
+<resources>
+	<!-- Classic dark theme colors -->
+	<style name="TTheme.ClassicDark" parent="TTheme">
+		<item name="colorKeyboardBackground">#5c5c5c</item>
+		<item name="colorKeyboardText">#ffffff</item>
+
+		<item name="colorKeyNumBackground">#212121</item>
+		<item name="colorKeyNumBorder">#00000000</item>
+		<item name="colorKeyNumRipple">#424242</item>
+		<item name="colorKeyNumText">#ffffff</item>
+		<item name="colorKeyNumAlternativeText">#bdbdbd</item>
+
+		<item name="colorKeyFnBackground">#212121</item>
+		<item name="colorKeyFnBorder">#00000000</item>
+		<item name="colorKeyFnRipple">#424242</item>
+		<item name="colorKeyFnText">#ffffff</item>
+		<item name="colorKeyFnAlternativeText">#bdbdbd</item>
+
+		<item name="colorKeyLF4Background">#212121</item>
+		<item name="colorKeyLF4Border">#00000000</item>
+		<item name="colorKeyLF4Ripple">#424242</item>
+		<item name="colorKeyLF4Text">#ffffff</item>
+		<item name="colorKeyLF4AlternativeText">#bdbdbd</item>
+
+		<item name="colorKeyOkBackground">#212121</item>
+		<item name="colorKeyOkBorder">#00000000</item>
+		<item name="colorKeyOkRipple">#424242</item>
+		<item name="colorKeyOkText">#ffffff</item>
+
+		<item name="colorSuggestionSelectedBackground">#ff7f00</item>
+		<item name="colorSuggestionSelectedText">#ffffff</item>
+		<item name="colorSuggestionSeparator">#565656</item>
+	</style>
+</resources>

@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: ABC suggestions are shown by default. See TT9-2000.md.
 package io.github.sspanak.tt9.preferences.settings;
 
 import android.content.Context;
@@ -101,7 +102,7 @@ class SettingsTyping extends SettingsMindReading {
 
 	public boolean getShowSuggestions() {
 		final int inputMode = getInputMode();
-		final boolean showInAbc = prefs.getBoolean("show_suggestions_abc", false);
+		final boolean showInAbc = prefs.getBoolean("show_suggestions_abc", true);
 
 		return inputMode != InputMode.MODE_ABC || showInAbc;
 	}

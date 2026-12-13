@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: target package is the TT9 2000 application ID. See TT9-2000.md. -->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	app:orderingFromXml="true">
@@ -8,7 +9,7 @@
 		app:title="@string/pref_help">
 		<intent
 			android:action="android.intent.action.VIEW"
-			android:targetPackage="io.github.sspanak.tt9"
+			android:targetPackage="io.github.amiltonpueljr.tt92000"
 			android:targetClass="io.github.sspanak.tt9.preferences.HelpActivity" />
 	</Preference>
 
@@ -48,7 +49,7 @@
 			app:summary="@string/english_only">
 			<intent
 				android:action="android.intent.action.VIEW"
-				android:targetPackage="io.github.sspanak.tt9"
+				android:targetPackage="io.github.amiltonpueljr.tt92000"
 				android:targetClass="io.github.sspanak.tt9.preferences.PrivacyPolicyActivity" />
 		</Preference>
 

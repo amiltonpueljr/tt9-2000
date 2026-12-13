@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: added the classic dark color scheme and made it the default. See TT9-2000.md.
 package io.github.sspanak.tt9.colors;
 
 import android.content.Context;
@@ -12,6 +13,7 @@ public class CollectionColorScheme {
 
 	public static AbstractColorScheme[] getAll(@NonNull Context context) {
 		return new AbstractColorScheme[] {
+			new ColorSchemeClassicDark(context),
 			new ColorSchemeSystem(context),
 			new ColorSchemeSystemDark(context),
 			new ColorSchemeSystemLight(context)
@@ -29,7 +31,7 @@ public class CollectionColorScheme {
 		}
 
 		Logger.w(LOG_TAG, "Color scheme with id: " + schemeId + " not found. Returning default scheme.");
-		return new ColorSchemeSystem(context);
+		return new ColorSchemeClassicDark(context);
 	}
 
 
@@ -40,7 +42,7 @@ public class CollectionColorScheme {
 			intId = Integer.parseInt(schemeId);
 		} catch (NumberFormatException e) {
 			Logger.e(LOG_TAG, "Failed to parse color scheme id: " + schemeId + ". " + e);
-			intId = ColorSchemeSystem.ID;
+			intId = ColorSchemeClassicDark.ID;
 		}
 		return get(context, intId);
 	}

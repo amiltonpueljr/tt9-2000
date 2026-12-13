@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: the left/right arrows are off by default. See TT9-2000.md.
 package io.github.sspanak.tt9.preferences.screens.appearance;
 
 import android.content.Context;
@@ -7,7 +8,7 @@ import io.github.sspanak.tt9.R;
 
 public class SwitchLeftRightArrows extends SwitchWhenLargeTouchscreenLayout {
 	public final static String NAME = "pref_arrow_keys_visible";
-	public final static boolean DEFAULT = true;
+	public final static boolean DEFAULT = false; // TT9 2000: no arrows in the top bar
 
 	public SwitchLeftRightArrows(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) { super(context, attrs, defStyleAttr, defStyleRes); }
 	public SwitchLeftRightArrows(Context context, AttributeSet attrs, int defStyleAttr) { super(context, attrs, defStyleAttr); }

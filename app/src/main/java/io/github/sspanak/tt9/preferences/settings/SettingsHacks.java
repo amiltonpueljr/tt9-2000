@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: composing text is off by default. See TT9-2000.md.
 package io.github.sspanak.tt9.preferences.settings;
 
 import android.content.Context;
@@ -87,7 +88,7 @@ class SettingsHacks extends SettingsAddedWords {
 	}
 
 	public boolean getAllowComposingText() {
-		return prefs.getBoolean("pref_allow_composing_text", true);
+		return prefs.getBoolean("pref_allow_composing_text", false) /* TT9 2000: off for compatibility */;
 	}
 
 	public boolean getAutoDisableComposing() {

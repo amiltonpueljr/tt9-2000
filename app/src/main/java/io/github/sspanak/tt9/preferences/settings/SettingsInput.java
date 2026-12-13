@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: enables all bundled languages when none is enabled. See TT9-2000.md.
 package io.github.sspanak.tt9.preferences.settings;
 
 import android.content.Context;
@@ -9,6 +10,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
+import io.github.sspanak.tt9.languages.Language;
 import io.github.sspanak.tt9.languages.LanguageCollection;
 import io.github.sspanak.tt9.util.Logger;
 
@@ -37,7 +39,13 @@ class SettingsInput extends SettingsHacks {
 		}
 
 		if (list.isEmpty()) {
+			// TT9 2000: enable all bundled languages (pt-BR and English) by default
 			list.add(LanguageCollection.getDefault().getId());
+			for (Language lang : LanguageCollection.getAll(false)) {
+				if (!list.contains(lang.getId())) {
+					list.add(lang.getId());
+				}
+			}
 		}
 
 		return list;

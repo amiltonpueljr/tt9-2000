@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026. See TT9-2000.md. -->
+<resources>
+	<string name="pref_color_scheme_classic_dark" translatable="false">Escuro clássico</string>
+
+	<!-- Enter key labels -->
+	<string name="enter_action_go">Go</string>
+	<string name="enter_action_next">Next</string>
+	<string name="enter_action_previous">Prev</string>
+	<string name="enter_action_search">Search</string>
+	<string name="enter_action_send">Send</string>
+	<string name="enter_action_done">Done</string>
+</resources>
