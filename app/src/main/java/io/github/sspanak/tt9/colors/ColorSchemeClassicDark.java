@@ -2,6 +2,7 @@
 package io.github.sspanak.tt9.colors;
 
 import android.content.Context;
+import android.graphics.Color;
 
 import androidx.annotation.NonNull;
 
@@ -17,6 +18,16 @@ public class ColorSchemeClassicDark extends AbstractColorScheme {
 	@Override
 	public int getId() {
 		return ID;
+	}
+
+	@Override
+	public int getTopBarBackground() {
+		return keyFnBackground;
+	}
+
+	@Override
+	public int getNavigationBarBackground() {
+		return Color.BLACK;
 	}
 
 	@Override

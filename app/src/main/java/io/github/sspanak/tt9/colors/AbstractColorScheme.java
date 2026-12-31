@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: separate colors for the top bar and the navigation bar. See TT9-2000.md.
 package io.github.sspanak.tt9.colors;
 
 import android.content.Context;
@@ -46,6 +47,8 @@ abstract public class AbstractColorScheme {
 
 	public int getKeyboardBackground() { return keyboardBackground; }
 	public int getKeyboardText() { return keyboardText; }
+	public int getTopBarBackground() { return keyboardBackground; }
+	public int getNavigationBarBackground() { return keyboardBackground; }
 
 	// suggestions
 	protected int suggestionSelectedBackground;

@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: the navigation bar has its own color. See TT9-2000.md.
 package io.github.sspanak.tt9.util.sys;
 
 import android.content.Context;
@@ -98,7 +99,7 @@ public class SystemSettings {
 
 			if (DeviceInfo.AT_LEAST_ANDROID_12 && !DeviceInfo.AT_LEAST_ANDROID_15) { // Android 12-14
 				originalNavigationBarColor = originalNavigationBarColor == null ? window.getNavigationBarColor() : originalNavigationBarColor;
-				window.setNavigationBarColor(settings.getKeyboardBackground());
+				window.setNavigationBarColor(settings.getNavigationBarBackground());
 			}
 		} else if (originalNavigationBarColor != null) {
 			window.setNavigationBarColor(originalNavigationBarColor); // Android 12-14

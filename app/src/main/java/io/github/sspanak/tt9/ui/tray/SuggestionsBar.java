@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: the numpad top bar has its own color. See TT9-2000.md.
 package io.github.sspanak.tt9.ui.tray;
 
 import android.content.Context;
@@ -497,7 +498,7 @@ public class SuggestionsBar {
 			return;
 		}
 
-		defaultBackgroundColor = settings.getKeyboardBackground();
+		defaultBackgroundColor = settings.isMainLayoutNumpad() ? settings.getTopBarBackground() : settings.getKeyboardBackground();
 		mSuggestionsAdapter.setColorDefault(settings.getKeyboardTextColor());
 		mSuggestionsAdapter.setColorHighlight(settings.getSuggestionSelectedColor());
 		mSuggestionsAdapter.setBackgroundHighlight(settings.getSuggestionSelectedBackground());

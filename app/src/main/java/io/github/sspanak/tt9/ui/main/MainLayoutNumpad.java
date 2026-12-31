@@ -20,6 +20,7 @@ import io.github.sspanak.tt9.ui.main.keys.SoftKey;
 import io.github.sspanak.tt9.ui.main.keys.SoftKeyArrow;
 import io.github.sspanak.tt9.ui.main.keys.SoftKeyText;
 import io.github.sspanak.tt9.util.Logger;
+import io.github.sspanak.tt9.util.sys.DeviceInfo;
 
 class MainLayoutNumpad extends MainLayoutClassic {
 	private static final String LOG_TAG = MainLayoutNumpad.class.getSimpleName();
@@ -31,6 +32,30 @@ class MainLayoutNumpad extends MainLayoutClassic {
 
 	MainLayoutNumpad(TraditionalT9 tt9) {
 		super(tt9, R.layout.main_numpad);
+	}
+
+
+	/**
+	 * The top bar and the area behind the system navigation bar have their own colors.
+	 */
+	@Override
+	protected void setBackgroundBlending() {
+		super.setBackgroundBlending();
+		if (view == null) {
+			return;
+		}
+
+		final View topBar = view.findViewById(R.id.status_bar_container);
+		if (topBar != null) {
+			topBar.setBackgroundColor(tt9.getSettings().getTopBarBackground());
+		}
+
+		// On Android 15+, the navigation bar is transparent and shows the background of the wrapper.
+		// When the keyboard is narrower than the screen, the same background is visible on the sides.
+		final boolean isFullWidth = tt9.getSettings().getWidthPercent(!DeviceInfo.isLandscapeOrientation(tt9), null) >= 100;
+		if (shouldEnableBackgroundBlending() && isFullWidth) {
+			view.setBackgroundColor(tt9.getSettings().getNavigationBarBackground() | 0xFF000000);
+		}
 	}
 
 

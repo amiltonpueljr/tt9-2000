@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: separate colors for the top bar and the navigation bar. See TT9-2000.md.
 package io.github.sspanak.tt9.preferences.settings;
 
 import android.content.Context;
@@ -55,6 +56,18 @@ public class SettingsColors extends SettingsHotkeys {
 	public int getKeyboardBackground() {
 		colorScheme = invalidateScheme(colorScheme);
 		return colorScheme.getKeyboardBackground();
+	}
+
+
+	public int getTopBarBackground() {
+		colorScheme = invalidateScheme(colorScheme);
+		return colorScheme.getTopBarBackground();
+	}
+
+
+	public int getNavigationBarBackground() {
+		colorScheme = invalidateScheme(colorScheme);
+		return colorScheme.getNavigationBarBackground();
 	}
 
 
