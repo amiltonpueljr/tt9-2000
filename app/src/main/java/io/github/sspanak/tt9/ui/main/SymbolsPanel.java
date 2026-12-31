@@ -10,6 +10,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -36,6 +37,8 @@ class SymbolsPanel {
 	private final TraditionalT9 tt9;
 	private final LinearLayout tabs;
 	private final RecyclerView grid;
+	private final TextView emptyHint;
+	private final EmojiUsage usage;
 	private final SymbolsAdapter adapter = new SymbolsAdapter();
 	private final Vibration vibration;
 
@@ -47,6 +50,8 @@ class SymbolsPanel {
 		this.tt9 = tt9;
 		tabs = view.findViewById(R.id.symbols_tabs);
 		grid = view.findViewById(R.id.symbols_grid);
+		emptyHint = view.findViewById(R.id.symbols_empty_hint);
+		usage = new EmojiUsage(tt9);
 		vibration = new Vibration(tt9.getSettings(), view);
 
 		grid.setLayoutManager(new GridLayoutManager(view.getContext(), COLUMNS));
@@ -56,15 +61,16 @@ class SymbolsPanel {
 
 
 	/**
-	 * Opens the first tab and applies the current colors and key height.
+	 * Opens the last used tab and applies the current colors and key height.
 	 */
 	void render(int keyHeight) {
 		cellHeight = keyHeight;
 		// leave space for the last row to be scrolled above the "Abc" and Backspace keys
 		grid.setPadding(0, 0, 0, keyHeight);
 		tabs.setBackgroundColor(tt9.getSettings().getTopBarBackground());
+		emptyHint.setTextColor(tt9.getSettings().getKeyboardTextColor());
 		createTabs();
-		selectTab(0);
+		selectTab(Math.max(0, Math.min(usage.getLastTab(), SymbolsCollection.getCount() - 1)));
 	}
 
 
@@ -74,8 +80,7 @@ class SymbolsPanel {
 		final String[] names = tabs.getResources().getStringArray(R.array.symbols_tabs);
 		for (int i = 0; i < SymbolsCollection.getCount(); i++) {
 			final int index = i;
-			final TextView tab = createCell(tabs.getContext(), 18);
-			tab.setText(SymbolsCollection.getIcon(i));
+			final View tab = i == SymbolsCollection.TAB_MOST_USED ? createHistoryIcon() : createTextIcon(i);
 			tab.setContentDescription(i < names.length ? names[i] : null);
 			tab.setOnClickListener(v -> {
 				vibration.vibrate();
@@ -86,8 +91,27 @@ class SymbolsPanel {
 	}
 
 
+	@NonNull
+	private View createTextIcon(int index) {
+		final TextView icon = createCell(tabs.getContext(), 18);
+		icon.setText(SymbolsCollection.getIcon(index));
+		return icon;
+	}
+
+
+	@NonNull
+	private View createHistoryIcon() {
+		final ImageView icon = new ImageView(tabs.getContext());
+		icon.setImageResource(R.drawable.ic_history);
+		icon.setColorFilter(tt9.getSettings().getKeyboardTextColor());
+		icon.setScaleType(ImageView.ScaleType.CENTER);
+		return icon;
+	}
+
+
 	private void selectTab(int index) {
 		currentTab = index;
+		usage.setLastTab(index);
 		for (int i = 0; i < tabs.getChildCount(); i++) {
 			final boolean isSelected = i == currentTab;
 			final View tab = tabs.getChildAt(i);
@@ -96,7 +120,11 @@ class SymbolsPanel {
 			tab.setBackground(isSelected ? getUnderline() : null);
 		}
 
-		adapter.setItems(SymbolsCollection.get(index));
+		// The most used emojis are only sorted here, so they do not move while the user is tapping.
+		final boolean isMostUsed = index == SymbolsCollection.TAB_MOST_USED;
+		final List<String> items = isMostUsed ? usage.getMostUsed() : SymbolsCollection.get(index);
+		emptyHint.setVisibility(items.isEmpty() ? View.VISIBLE : View.GONE);
+		adapter.setItems(items);
 		grid.scrollToPosition(0);
 	}
 
@@ -104,7 +132,7 @@ class SymbolsPanel {
 	@NonNull
 	private LayerDrawable getUnderline() {
 		final LayerDrawable underline = new LayerDrawable(new ColorDrawable[] {
-			new ColorDrawable(tt9.getSettings().getSuggestionSelectedBackground())
+			new ColorDrawable(tt9.getSettings().getKeyboardTextColor())
 		});
 		underline.setLayerGravity(0, Gravity.BOTTOM);
 		underline.setLayerHeight(0, Math.round(2 * tabs.getResources().getDisplayMetrics().density));
@@ -132,6 +160,10 @@ class SymbolsPanel {
 			// 123 mode only accepts digits and ASCII punctuation, but in this panel, the user has
 			// explicitly selected the character.
 			tt9.getTextField().setText(text);
+		}
+
+		if (currentTab != SymbolsCollection.TAB_SYMBOLS) {
+			usage.add(text);
 		}
 	}
 

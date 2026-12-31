@@ -13,8 +13,10 @@
 
 	<!-- Symbols panel -->
 	<string name="symbols_key">Symbols and emojis</string>
+	<string name="symbols_most_used_empty">Your most used emojis will be here</string>
 	<string-array name="symbols_tabs">
 		<item>Symbols</item>
+		<item>Most used</item>
 		<item>Faces and people</item>
 		<item>Nature</item>
 		<item>Food and drinks</item>

@@ -10,8 +10,10 @@
 
 	<!-- Symbols panel -->
 	<string name="symbols_key">Símbolos e emojis</string>
+	<string name="symbols_most_used_empty">Seus emojis mais usados ficam aqui</string>
 	<string-array name="symbols_tabs">
 		<item>Símbolos</item>
+		<item>Mais usados</item>
 		<item>Rostos e pessoas</item>
 		<item>Natureza</item>
 		<item>Comidas e bebidas</item>

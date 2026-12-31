@@ -23,7 +23,11 @@ class SymbolsCollection {
 		+ "° ª º ¹ ² ³ ½ ¼ ¾ « » “ ” ‘ ’ „ … • · – — ¿ ¡ © ® ™ ¶ † ± × ÷ ≠ ≈ ≤ ≥ ∞ √ π µ Ω ∑ ← ↑ → ↓ ↔ "
 		+ ":-) ;-) :-( :-D :-P :-O :-* :-| :-/ :'( <3 ^_^";
 
-	private static final String[] ICONS = {"&#", "☺", "☘", "♨", "✈", "♫", "☎", "♥", "⚑"};
+	static final int TAB_SYMBOLS = 0;
+	static final int TAB_MOST_USED = 1;
+
+	// the "most used" tab has a drawable instead
+	private static final String[] ICONS = {"&#", "", "☺", "☘", "♨", "✈", "♫", "☎", "♥", "⚑"};
 
 	private static final String FACES_EXTRA = "❤ ☝ ✌ ✊ ✋ ✍";
 	private static final String SIGNS =
@@ -71,7 +75,7 @@ class SymbolsCollection {
 
 	@NonNull
 	static String getIcon(int tab) {
-		return tab == 0 ? ICONS[0] : ICONS[tab] + TEXT_STYLE;
+		return tab == TAB_SYMBOLS ? ICONS[tab] : ICONS[tab] + TEXT_STYLE;
 	}
 
 
@@ -80,17 +84,20 @@ class SymbolsCollection {
 	}
 
 
+	/**
+	 * Returns the fixed contents of a tab. For TAB_MOST_USED, see EmojiUsage.
+	 */
 	@NonNull
 	static List<String> get(int tab) {
 		return switch (tab) {
-			case 0 -> Arrays.asList(SYMBOLS.split(" "));
-			case 1 -> join(fromRanges(FACES), fromList(FACES_EXTRA));
-			case 2 -> fromRanges(NATURE);
-			case 3 -> fromRanges(FOOD);
-			case 4 -> fromRanges(TRAVEL);
-			case 5 -> fromRanges(ACTIVITIES);
-			case 6 -> fromRanges(OBJECTS);
-			case 7 -> fromList(SIGNS);
+			case TAB_SYMBOLS -> Arrays.asList(SYMBOLS.split(" "));
+			case 2 -> join(fromRanges(FACES), fromList(FACES_EXTRA));
+			case 3 -> fromRanges(NATURE);
+			case 4 -> fromRanges(FOOD);
+			case 5 -> fromRanges(TRAVEL);
+			case 6 -> fromRanges(ACTIVITIES);
+			case 7 -> fromRanges(OBJECTS);
+			case 8 -> fromList(SIGNS);
 			default -> getFlags();
 		};
 	}
