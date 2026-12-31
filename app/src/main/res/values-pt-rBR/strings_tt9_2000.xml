@@ -7,4 +7,18 @@
 	<string name="enter_action_search">Buscar</string>
 	<string name="enter_action_send">Enviar</string>
 	<string name="enter_action_done">OK</string>
+
+	<!-- Symbols panel -->
+	<string name="symbols_key">Símbolos e emojis</string>
+	<string-array name="symbols_tabs">
+		<item>Símbolos</item>
+		<item>Rostos e pessoas</item>
+		<item>Natureza</item>
+		<item>Comidas e bebidas</item>
+		<item>Viagem</item>
+		<item>Atividades</item>
+		<item>Objetos</item>
+		<item>Sinais</item>
+		<item>Bandeiras</item>
+	</string-array>
 </resources>

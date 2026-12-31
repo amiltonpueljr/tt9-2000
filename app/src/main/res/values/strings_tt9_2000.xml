@@ -10,4 +10,18 @@
 	<string name="enter_action_search">Search</string>
 	<string name="enter_action_send">Send</string>
 	<string name="enter_action_done">Done</string>
+
+	<!-- Symbols panel -->
+	<string name="symbols_key">Symbols and emojis</string>
+	<string-array name="symbols_tabs">
+		<item>Symbols</item>
+		<item>Faces and people</item>
+		<item>Nature</item>
+		<item>Food and drinks</item>
+		<item>Travel</item>
+		<item>Activities</item>
+		<item>Objects</item>
+		<item>Signs</item>
+		<item>Flags</item>
+	</string-array>
 </resources>

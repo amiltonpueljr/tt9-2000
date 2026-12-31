@@ -111,7 +111,7 @@
 
 				<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper" android:id="@+id/soft_key_wrapper_e"
 					android:layout_width="0dp" android:layout_weight="43">
-					<io.github.sspanak.tt9.ui.main.keys.SoftKeyShowEmojis
+					<io.github.sspanak.tt9.ui.main.keys.SoftKeySymbols
 						style="@style/TTheme.Numpad.Key.Large"
 						android:id="@+id/soft_key_extra_show_emojis"
 						tools:ignore="Instantiatable" />
@@ -148,6 +148,8 @@
 				</RelativeLayout>
 			</LinearLayout>
 		</LinearLayout>
+
+		<include layout="@layout/panel_symbols" />
 
 		<include
 			layout="@layout/panel_extra"

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026. See TT9-2000.md. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	android:id="@+id/symbols_panel"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:orientation="vertical"
+	android:visibility="gone">
+
+	<LinearLayout
+		android:id="@+id/symbols_tabs"
+		android:layout_width="match_parent"
+		android:layout_height="@dimen/numpad_suggestion_height"
+		android:layout_marginBottom="@dimen/numpad_status_bar_spacing_bottom"
+		android:orientation="horizontal" />
+
+	<FrameLayout
+		android:layout_width="match_parent"
+		android:layout_height="0dp"
+		android:layout_weight="1">
+
+		<androidx.recyclerview.widget.RecyclerView
+			android:id="@+id/symbols_grid"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:clipToPadding="false"
+			android:scrollbars="vertical" />
+
+		<LinearLayout
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_gravity="bottom"
+			android:baselineAligned="false"
+			android:orientation="horizontal">
+
+			<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper"
+				android:layout_width="0dp" android:layout_weight="64">
+				<io.github.sspanak.tt9.ui.main.keys.SoftKeySymbolsClose
+					style="@style/TTheme.Numpad.Key.Large"
+					android:id="@+id/soft_key_symbols_close" />
+			</RelativeLayout>
+
+			<Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="190" />
+
+			<RelativeLayout style="@style/TTheme.Numpad.Key.Overlay.Wrapper"
+				android:layout_width="0dp" android:layout_weight="64">
+				<io.github.sspanak.tt9.ui.main.keys.SoftKeyBackspace
+					style="@style/TTheme.Numpad.Key.Large"
+					android:id="@+id/soft_key_symbols_backspace" />
+			</RelativeLayout>
+		</LinearLayout>
+	</FrameLayout>
+</LinearLayout>

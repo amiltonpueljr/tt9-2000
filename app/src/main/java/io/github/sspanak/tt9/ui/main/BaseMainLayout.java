@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: added the symbols panel. See TT9-2000.md.
 package io.github.sspanak.tt9.ui.main;
 
 import android.graphics.Color;
@@ -335,6 +336,7 @@ abstract public class BaseMainLayout {
 	abstract void showCommandPalette();
 	abstract void showKeyboard();
 	abstract void showTextEditingPalette();
+	void showSymbols() {} // only in the numpad layout
 	abstract boolean isCommandPaletteShown();
 	abstract boolean isTextEditingPaletteShown();
 

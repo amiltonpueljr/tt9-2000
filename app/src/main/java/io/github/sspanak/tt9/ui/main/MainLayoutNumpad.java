@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -25,6 +26,7 @@ import io.github.sspanak.tt9.util.sys.DeviceInfo;
 class MainLayoutNumpad extends MainLayoutClassic {
 	private static final String LOG_TAG = MainLayoutNumpad.class.getSimpleName();
 
+	@Nullable private SymbolsPanel symbolsPanel = null;
 	@NonNull private String lastFnKeyOrder = "";
 	private int lastLFnWrapperId = -1;
 	private int lastRFnWrapperId = -1;
@@ -32,6 +34,34 @@ class MainLayoutNumpad extends MainLayoutClassic {
 
 	MainLayoutNumpad(TraditionalT9 tt9) {
 		super(tt9, R.layout.main_numpad);
+	}
+
+
+	@Override
+	void showKeyboard() {
+		toggleSymbols(false);
+		super.showKeyboard();
+	}
+
+
+	@Override
+	void showSymbols() {
+		if (view == null) {
+			return;
+		}
+
+		if (symbolsPanel == null) {
+			symbolsPanel = new SymbolsPanel(tt9, view);
+		}
+		symbolsPanel.render(calculateKeyHeight()[0]);
+		toggleSymbols(true);
+	}
+
+
+	private void toggleSymbols(boolean show) {
+		togglePanel(R.id.status_bar_container, !show);
+		togglePanel(R.id.main_soft_keys, !show);
+		togglePanel(R.id.symbols_panel, show);
 	}
 
 
@@ -163,6 +193,10 @@ class MainLayoutNumpad extends MainLayoutClassic {
 		addKey(R.id.soft_key_side_period);
 		addKey(R.id.soft_key_side_question);
 		addKey(R.id.soft_key_side_exclamation);
+
+		// symbols panel
+		addKey(R.id.soft_key_symbols_close);
+		addKey(R.id.soft_key_symbols_backspace);
 
 		// left Fn
 		addKey(R.id.soft_key_settings);

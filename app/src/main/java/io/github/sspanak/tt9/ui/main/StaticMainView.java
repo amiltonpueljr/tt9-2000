@@ -1,3 +1,4 @@
+// Modified in the TT9 2000 (https://github.com/amiltonpueljr/tt9-2000), 2026: added the symbols panel. See TT9-2000.md.
 package io.github.sspanak.tt9.ui.main;
 
 import android.view.View;
@@ -109,6 +110,12 @@ public class StaticMainView {
 	public void showKeyboard() {
 		if (main != null) {
 			main.showKeyboard();
+		}
+	}
+
+	public void showSymbols() {
+		if (main != null) {
+			main.showSymbols();
 		}
 	}
 
